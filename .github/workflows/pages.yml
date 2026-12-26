@@ -1,0 +1,45 @@
+name: Publish Rattle Hub
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: rattle-library
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Test discovery and build the static library
+        run: |
+          python3 -B .github/scripts/test_library.py
+          python3 -B .github/scripts/library.py "$RUNNER_TEMP/site"
+      - name: Publish the generated snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "A newer main commit is awaiting publication."
+            exit 0
+          fi
+          git worktree add --detach "$RUNNER_TEMP/publish" origin/gh-pages
+          rsync -a --delete --exclude='/.git' "$RUNNER_TEMP/site/" "$RUNNER_TEMP/publish/"
+          cd "$RUNNER_TEMP/publish"
+          git add -f -A
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish Rattle Hub from ${GITHUB_SHA:0:12}"
+            git -C "$GITHUB_WORKSPACE" push origin "$(git rev-parse HEAD):refs/heads/gh-pages"
+          fi
+          # A push by GITHUB_TOKEN does not itself start a branch-based Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
