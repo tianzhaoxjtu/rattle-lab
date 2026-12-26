@@ -9,6 +9,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: write
   pages: write
 
@@ -41,5 +42,15 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish Rattle Hub from ${GITHUB_SHA:0:12}"
             git -C "$GITHUB_WORKSPACE" push origin "$(git rev-parse HEAD):refs/heads/gh-pages"
           fi
-          # A push by GITHUB_TOKEN does not itself start a branch-based Pages build.
+          # Some Pages installations already queue a build on the branch update.
+          # Request one explicitly only if this exact snapshot has no live or successful run.
+          snapshot=$(git rev-parse HEAD)
+          runs="repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$snapshot&event=dynamic"
+          for attempt in 1 2 3; do
+            sleep 3
+            if gh api "$runs" --jq '.workflow_runs[] | select(.name == "pages build and deployment") | (.conclusion // .status)' | grep -Eq '^(success|queued|in_progress|pending|waiting|requested)$'; then
+              echo "Pages is already handling $snapshot"
+              exit 0
+            fi
+          done
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
