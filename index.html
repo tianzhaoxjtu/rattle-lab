@@ -74,7 +74,7 @@ h2{font-size:clamp(23px,2.1vw,27px);font-weight:680;letter-spacing:-.033em;line-
 .open:focus-visible{outline:none}.open:focus-visible::after{outline:3px solid var(--accent);outline-offset:3px}
 .open .ui{width:24px;height:24px;margin-top:3px;color:var(--sub);transition:transform .2s}
 .open:hover,.open:hover svg{color:var(--accent)}.open:hover svg{transform:translate(2px,-2px)}
-.info p{font-size:15px;color:var(--sub);line-height:1.78;margin:12px 0 23px;overflow-wrap:anywhere}
+.info p{font-size:15px;text-wrap:balance;color:var(--sub);line-height:1.78;margin:12px 0 23px;overflow-wrap:anywhere}
 [data-lang=bi] .info p .en{margin-top:6px}
 .stats{margin-top:auto;gap:18px;min-height:49px;padding-top:12px;flex-wrap:wrap;border-top:1px solid var(--subtle);font-size:13px;color:var(--sub)}
 .stats>span{gap:6px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
@@ -112,7 +112,7 @@ h2{font-size:clamp(23px,2.1vw,27px);font-weight:680;letter-spacing:-.033em;line-
  .art{aspect-ratio:2.17}.info{padding:19px 18px 12px}.stats{column-gap:12px;row-gap:4px}.stats>span{gap:4px}
  .stats .ui{width:15px;height:15px}.stats .icon{width:26px}.foot{font-size:12px}.search input::placeholder{font-size:14px}
 }
-@media(max-width:365px){.brand svg{display:none}.repo{display:none}.stats>span:not(.filepath) svg{display:none}.stats{column-gap:8px}}
+@media(max-width:377px){.brand svg{display:none}.repo{display:none}.stats>span:not(.filepath) svg{display:none}.stats{column-gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -252,7 +252,7 @@ h2{font-size:clamp(23px,2.1vw,27px);font-weight:680;letter-spacing:-.033em;line-
  <div class="art" aria-hidden="true"><svg viewBox="0 0 540 218" preserveAspectRatio="xMidYMid slice"><use href="#reading" width="540" height="218"/></svg></div>
  <div class="info">
   <h2><a class="open" href="./Rattle-course-offline.html">Rattle Course<svg class="ui " aria-hidden="true"><use href="#arrow"/></svg></a></h2>
-  <p><span class="zh" lang="zh-Hans">从类型理论与工具链入门，逐步学习 AnTT 证明构造，通过模块测验检验理解。</span><span class="en" lang="en">Start with type theory and the toolchain, learn to construct proofs in AnTT and check your understanding with module quizzes.</span></p>
+  <p><span class="zh" lang="zh-Hans">学习类型理论和工具链，动手构造 AnTT 证明，再用模块测验检查掌握程度。</span><span class="en" lang="en">Start with type theory and the toolchain, learn to construct proofs in AnTT and check your understanding with module quizzes.</span></p>
   <div class="stats">
    <span><svg class="ui " aria-hidden="true"><use href="#modules"/></svg><span><span class="zh" lang="zh-Hans">4 个模块</span><span class="en" lang="en">4 modules</span></span></span>
    <span><svg class="ui " aria-hidden="true"><use href="#lessons"/></svg><span><span class="zh" lang="zh-Hans">21 节课</span><span class="en" lang="en">21 lessons</span></span></span>
